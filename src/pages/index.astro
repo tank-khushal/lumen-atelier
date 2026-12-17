@@ -14,20 +14,31 @@ const posts = (await getCollection('posts'))
 
 <Base>
   <section class="hero">
-    <div>
-      <p class="kicker">{site.role}</p>
-      <h1>Work with a quiet point of view.</h1>
+    <p class="kicker">{site.role}</p>
+    <h1>Work with a quiet point of view.</h1>
+    <div class="hero-bottom">
       <p class="lede">
         {site.name} is a sample studio used to show this portfolio theme. Swap the copy, projects, and notes for your own practice.
       </p>
+      <div class="hero-actions">
+        <a class="button" href="/work">View work</a>
+        <a class="button button-ghost" href="/contact">Start a conversation</a>
+      </div>
     </div>
-    <aside class="hero-aside">
-      <p class="meta-label">Now</p>
-      <p>{site.availability}</p>
-      <p class="meta-label">Based</p>
-      <p>{site.location}</p>
-      <p><a href="/contact">Start a conversation</a></p>
-    </aside>
+    <dl class="hero-meta">
+      <div>
+        <dt>Now</dt>
+        <dd>{site.availability}</dd>
+      </div>
+      <div>
+        <dt>Based</dt>
+        <dd>{site.location}</dd>
+      </div>
+      <div>
+        <dt>Practice</dt>
+        <dd>{site.role}</dd>
+      </div>
+    </dl>
   </section>
 
   <section class="section">
