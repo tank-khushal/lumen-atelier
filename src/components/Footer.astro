@@ -1,0 +1,18 @@
+---
+import { site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <p>{site.name} · sample portfolio theme</p>
+  <p>
+    {
+      site.socials.map((item, index) => (
+        <>
+          {index > 0 && ' · '}
+          <a href={item.href}>{item.label}</a>
+        </>
+      ))
+    }
+    · <a href="/rss.xml">RSS</a>
+  </p>
+</footer>

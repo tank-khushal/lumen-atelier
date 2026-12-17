@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+
+<Base title="About" description="Placeholder studio profile for the Lumen Atelier theme.">
+  <section class="section grid-2">
+    <div>
+      <p class="kicker">Studio</p>
+      <h1>About</h1>
+    </div>
+    <div class="prose">
+      <p>
+        {site.author} is a fictional practice included so this theme can be reviewed and reused. It is not a real person or company. Replace this page with your own biography before you publish a personal site.
+      </p>
+      <p>
+        The starter is built for independent designers and developers who want a small set of pages: a home view, project case studies, short notes, and a contact form you can wire to your own service.
+      </p>
+      <ul class="chips">
+        <li>Identity</li>
+        <li>Interface design</li>
+        <li>Astro sites</li>
+        <li>Content collections</li>
+      </ul>
+    </div>
+  </section>
+</Base>

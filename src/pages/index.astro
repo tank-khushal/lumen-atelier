@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+
+const projects = (await getCollection('projects'))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+---
+
+<Base>
+  <section class="hero">
+    <div>
+      <p class="kicker">{site.role}</p>
+      <h1>Work with a quiet point of view.</h1>
+      <p class="lede">
+        {site.name} is a sample studio used to show this portfolio theme. Swap the copy, projects, and notes for your own practice.
+      </p>
+    </div>
+    <aside class="hero-aside">
+      <p class="meta-label">Now</p>
+      <p>{site.availability}</p>
+      <p class="meta-label">Based</p>
+      <p>{site.location}</p>
+      <p><a href="/contact">Start a conversation</a></p>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a href="/work">All projects</a>
+    </div>
+    <div class="project-list">
+      {
+        projects.map((project) => (
+          <a class="project-card" href={`/work/${project.id}`}>
+            <div class="swatch" style={`background:${project.data.accent}`} />
+            <div>
+              <h3>{project.data.title}</h3>
+              <p>{project.data.summary}</p>
+            </div>
+            <span class="year">{project.data.year}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Notes</h2>
+      <a href="/blog">All notes</a>
+    </div>
+    <div class="post-list">
+      {
+        posts.map((post) => (
+          <a href={`/blog/${post.id}`}>
+            <time datetime={post.data.date.toISOString()}>
+              {post.data.date.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </time>
+            <span>
+              <strong>{post.data.title}</strong>
+              <br />
+              {post.data.description}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

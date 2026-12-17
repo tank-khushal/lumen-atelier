@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Contact" description="Sample contact page. The form does not send messages.">
+  <section class="section grid-2">
+    <div>
+      <p class="kicker">Hello</p>
+      <h1>Contact</h1>
+      <p class="lede">
+        Write to <a href={`mailto:${site.email}`}>{site.email}</a>. This address is a placeholder on example.com and does not reach a real inbox.
+      </p>
+    </div>
+    <form class="form" data-contact-form>
+      <label>
+        Name
+        <input name="name" type="text" autocomplete="name" required />
+      </label>
+      <label>
+        Email
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button type="submit">Send note</button>
+      <p class="notice" data-notice role="status"></p>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector('[data-contact-form]');
+  const notice = document.querySelector('[data-notice]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (notice) {
+      notice.textContent =
+        'This demo form does not send messages. Connect your own form service, then replace this script.';
+    }
+  });
+</script>

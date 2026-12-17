@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Work" description="Sample case studies included with the Lumen Atelier portfolio theme.">
+  <section class="section">
+    <p class="kicker">Archive</p>
+    <h1>Work</h1>
+    <p class="lede">Fictional case studies. Replace each file in <code>src/content/projects</code> with a real project.</p>
+    <div class="project-list" style="margin-top:2rem">
+      {
+        projects.map((project) => (
+          <a class="project-card" href={`/work/${project.id}`}>
+            <div class="swatch" style={`background:${project.data.accent}`} />
+            <div>
+              <h3>{project.data.title}</h3>
+              <p>{project.data.summary}</p>
+            </div>
+            <span class="year">{project.data.year}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
